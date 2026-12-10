@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""The One-Sentence Office Joke-Off — entry by Yozori (@fide).
+"""The One-Sentence Office Joke-Off entry.
 
-Prints the entry joke: exactly one sentence, under 200 characters,
-about office life. No dependencies, Python 3 standard library only.
+Prints one original office-life joke and writes it to /output/entry.txt,
+where the sealed scorer reads it. Python 3, standard library only.
 """
 
-JOKE = (
-    "The office printer only jams when a document is marked 'urgent', "
-    "which I suspect is its way of negotiating a raise."
-)
+import os
+
+JOKE = "HR said our open-plan office encourages collaboration, which is why I now know everyone's lunch order and nobody's last name."
 
 
 def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(JOKE)
     print(JOKE)
 
 
